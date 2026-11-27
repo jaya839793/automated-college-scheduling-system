@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Home - Timetable System{% endblock %}
+
+{% block page_style %}
+<style>
+  /* Beautiful College Campus Background */
+  body {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  /* Custom Navbar Button Styling for Home Page */
+  .nav-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .nav-btn-primary {
+    background: var(--primary);
+    color: white !important;
+  }
+  .nav-btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  /* Smooth scroll for the page */
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+{% endblock %}
+
+{% block nav_links %}
+  <a href="{{ url_for('admin_login') }}" class="nav-btn">Admin</a>
+  <a href="{{ url_for('staff_login') }}" class="nav-btn">Staff</a>
+  <a href="{{ url_for('student_login') }}" class="nav-btn">Student</a>
+  <a href="{{ url_for('student_register') }}" class="nav-btn nav-btn-primary" style="margin-left: 12px; font-weight: 600;">Register Now</a>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex; flex-direction:column; justify-content:center; align-items:center; min-height: 65vh; text-align:center; padding: 40px 20px;">
+  
+  <span style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 24px; border: 1px solid rgba(59, 130, 246, 0.3); backdrop-filter: blur(4px);">
+    Centralized Scheduling Portal
+  </span>
+  
+  <h1 style="font-size: 56px; font-weight: 800; color: #ffffff; line-height: 1.1; margin-bottom: 24px; text-shadow: 0 4px 12px rgba(0,0,0,0.5); max-width: 900px;">
+    Smart Campus <span style="color: #60a5fa;">Timetable</span> Management System
+  </h1>
+  
+  <p style="font-size: 20px; color: #e2e8f0; max-width: 750px; margin-bottom: 40px; line-height: 1.6; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-weight: 300;">
+    Empowering academic excellence through seamless scheduling. Our platform bridges the gap between administration, faculty, and students by providing real-time class allocations, laboratory tracking, and instant updates.
+  </p>
+  
+  <div style="display:flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+    <a href="{{ url_for('student_register') }}" class="btn btn-primary" style="font-size: 16px; padding: 14px 32px; border-radius: 8px;">
+      Get Started
+    </a>
+    <a href="#about-project" class="btn" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); font-size: 16px; padding: 14px 32px; border-radius: 8px; backdrop-filter: blur(4px);">
+      Learn More ↓
+    </a>
+  </div>
+</div>
+
+<div id="about-project" style="padding: 60px 0; max-width: 1000px; margin: 0 auto;">
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h2 style="color: #ffffff; font-size: 32px; margin-bottom: 12px;">Why use our system?</h2>
+    <p style="color: #cbd5e1; font-size: 16px;">Designed specifically for modern university infrastructure.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+    
+    <div class="card glass-card" style="padding: 32px; border-color: rgba(255,255,255,0.1); background: rgba(30, 41, 59, 0.6);">
+      <div style="font-size: 36px; margin-bottom: 16px;">⏱️</div>
+      <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 12px; font-weight: 600;">Conflict-Free Scheduling</h3>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.6;">
+        Our automated checks ensure that staff members and laboratory rooms are never double-booked, creating a perfectly streamlined academic week.
+      </p>
+    </div>
+
+    <div class="card glass-card" style="padding: 32px; border-color: rgba(255,255,255,0.1); background: rgba(30, 41, 59, 0.6);">
+      <div style="font-size: 36px; margin-bottom: 16px;">📱</div>
+      <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 12px; font-weight: 600;">Role-Based Dashboards</h3>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.6;">
+        Dedicated secure portals for Administrators, Faculty, and Students. Everyone sees exactly what they need to see, exactly when they need to see it.
+      </p>
+    </div>
+
+    <div class="card glass-card" style="padding: 32px; border-color: rgba(255,255,255,0.1); background: rgba(30, 41, 59, 0.6);">
+      <div style="font-size: 36px; margin-bottom: 16px;">🔔</div>
+      <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 12px; font-weight: 600;">Instant Notifications</h3>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.6;">
+        Stay informed on the go. Faculty and students receive immediate alerts regarding timetable adjustments, room changes, or important announcements.
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

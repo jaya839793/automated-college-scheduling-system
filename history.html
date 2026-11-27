@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Timetable History{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>📜 Timetable History</h2>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="card">
+  {% if history %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>Department</th><th>Type</th><th>Changed At</th></tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ h.dept_name }}</td>
+        <td>
+          <span style="padding:3px 8px; border-radius:4px; font-size:12px;
+            background: {{ '#eaf4fb' if h.timetable_type=='Theory' else '#eafaf1' }};
+            color: {{ '#2980b9' if h.timetable_type=='Theory' else '#27ae60' }};">
+            {{ h.timetable_type }}
+          </span>
+        </td>
+        <td>{{ h.changed_at.strftime('%d %b %Y  %H:%M') }}</td>
+        <td>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="color:#999;">No history yet. History is saved whenever the timetable is updated.</p>
+  {% endif %}
+</div>
+{% endblock %}

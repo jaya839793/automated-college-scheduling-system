@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Lab Schedule{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>🔬 Lab Schedule</h2>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<!-- Add Lab Slot -->
+<div class="card">
+  <h2>Assign Lab Session</h2>
+  <p style="font-size:13px; color:#666; margin-bottom:14px;">
+    Labs span multiple consecutive periods (e.g. Period 3 → Period 5 = 3 hours).
+  </p>
+  <form method="POST" action="{{ url_for('add_lab_slot') }}" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px;">
+    <div class="form-group">
+      <label>Department</label>
+      <select name="department_id" id="dept_select" onchange="filterSubjectsStaff()" required>
+        <option value="">-- Select --</option>
+        {% for d in departments %}
+          <option value="{{ d.id }}">{{ d.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Day</label>
+      <select name="day" required>
+        {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+          <option value="{{ day }}">{{ day }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Start Period</label>
+      <select name="start_period" required>
+        {% for p in range(1,9) %}
+          <option value="{{ p }}">Period {{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>End Period</label>
+      <select name="end_period" required>
+        {% for p in range(1,9) %}
+          <option value="{{ p }}">Period {{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Lab Subject</label>
+      <select name="subject_id" required>
+        <option value="">-- Select --</option>
+        {% for s in subjects %}
+          <option value="{{ s.id }}" data-dept="{{ s.department_id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Staff</label>
+      <select name="staff_id" required>
+        <option value="">-- Select --</option>
+        {% for s in staff_list %}
+          <option value="{{ s.id }}" data-dept="{{ s.department_id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Lab Room (optional)</label>
+      <input type="text" name="lab_room" placeholder="e.g. Computer Lab 1" />
+    </div>
+    <div class="form-group" style="display:flex; align-items:flex-end;">
+      <button class="btn btn-warning" style="width:100%;">Add Lab</button>
+    </div>
+  </form>
+</div>
+
+<!-- View Lab Timetable -->
+<div class="card">
+  <h2>View Lab Timetable</h2>
+  <form method="GET" style="display:flex; gap:12px; margin-bottom:18px;">
+    <select name="dept_id" style="padding:8px 12px; border:1px solid #ccc; border-radius:5px; font-size:14px;">
+      <option value="">-- Select Department --</option>
+      {% for d in departments %}
+        <option value="{{ d.id }}" {{ 'selected' if selected_dept == d.id|string }}>{{ d.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">View</button>
+  </form>
+
+  {% if lab_slots %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>Day</th><th>Start Period</th><th>End Period</th><th>Duration</th><th>Subject</th><th>Staff</th><th>Lab Room</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for slot in lab_slots %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ slot.day }}</td>
+        <td>Period {{ slot.start_period }}</td>
+        <td>Period {{ slot.end_period }}</td>
+        <td>
+          <span style="background:#eafaf1; color:#27ae60; padding:3px 8px; border-radius:4px; font-size:12px;">
+            {{ slot.end_period - slot.start_period + 1 }} hrs
+          </span>
+        </td>
+        <td>{{ slot.subject }}</td>
+        <td>{{ slot.staff }}</td>
+        <td>{{ slot.lab_room or '—' }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('delete_lab_slot', id=slot.id) }}"
+                onsubmit="return confirm('Remove this lab slot?')">
+            <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% elif selected_dept %}
+    <p style="color:#999;">No lab slots added for this department yet.</p>
+  {% endif %}
+</div>
+
+<script>
+function filterSubjectsStaff() {
+  const deptId = document.getElementById('dept_select').value;
+  document.querySelectorAll('select[name="subject_id"] option').forEach(opt => {
+    if (!opt.value) return;
+    opt.style.display = (!deptId || opt.dataset.dept === deptId) ? '' : 'none';
+  });
+  document.querySelectorAll('select[name="staff_id"] option').forEach(opt => {
+    if (!opt.value) return;
+    opt.style.display = (!deptId || opt.dataset.dept === deptId) ? '' : 'none';
+  });
+}
+// Validate end period >= start period before submit
+document.querySelector('form[action*="add_lab"]').addEventListener('submit', function(e) {
+  const start = parseInt(document.querySelector('[name="start_period"]').value);
+  const end   = parseInt(document.querySelector('[name="end_period"]').value);
+  if (end < start) {
+    e.preventDefault();
+    alert('End Period must be greater than or equal to Start Period!');
+  }
+});
+</script>
+{% endblock %}

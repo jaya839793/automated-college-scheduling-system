@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Student Register{% endblock %}
+
+{% block page_style %}
+<style>
+  /* Student / Library Background */
+  body {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.85)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_bX6irKaA7JkZidi5D-nUFQVyTwhNtnlwHg&s');
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card glass-card" style="width: 100%; max-width: 460px; padding: 40px;">
+    <div style="text-align:center; margin-bottom: 24px;">
+      <span style="font-size: 40px;">📝</span>
+      <h2 style="margin-top: 10px; margin-bottom: 4px;">Create an Account</h2>
+      <p style="font-size:14px; color: var(--text-muted);">Register to access your department timetable.</p>
+    </div>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="John Doe" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="student@university.edu" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create a secure password" required />
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <select name="department_id" required>
+          <option value="" disabled selected>-- Select your Department --</option>
+          {% for d in departments %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-warning" style="width:100%; padding: 12px; font-size: 16px; margin-top: 8px; color: #fff;">Register Account</button>
+    </form>
+    
+    <div style="margin-top:24px; font-size:14px; text-align:center;">
+      <span style="color: var(--text-muted);">Already have an account?</span> 
+      <a href="{{ url_for('student_login') }}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Login here</a>
+    </div>
+    <div style="margin-top:12px; font-size:14px; text-align:center;">
+      <a href="{{ url_for('index') }}" style="color: var(--secondary); text-decoration: none;">← Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

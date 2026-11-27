@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Snapshot - History{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>📜 Snapshot — {{ snapshot.dept_name }} ({{ snapshot.timetable_type }})</h2>
+  <div>
+    <button onclick="window.print()" class="btn btn-secondary no-print">🖨 Print</button>
+    <a href="{{ url_for('timetable_history') }}" class="btn btn-secondary no-print" style="margin-left:8px;">← Back</a>
+  </div>
+</div>
+
+<div class="card">
+  <p style="font-size:13px; color:#666; margin-bottom:16px;">
+    Saved on: <strong>{{ snapshot.changed_at.strftime('%d %b %Y  %H:%M') }}</strong>
+  </p>
+  <pre style="background:#f8f9fa; padding:16px; border-radius:6px; font-size:13px; overflow-x:auto;">{{ snapshot.snapshot }}</pre>
+</div>
+{% endblock %}

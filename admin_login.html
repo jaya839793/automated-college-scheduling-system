@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block page_style %}
+<style>
+  /* Academic Architecture Background */
+  body {
+    background-image: linear-gradient(rgba(30, 41, 59, 0.6), rgba(30, 41, 59, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card glass-card" style="width: 100%; max-width: 420px; padding: 40px;">
+    <div style="text-align:center; margin-bottom: 24px;">
+      <span style="font-size: 40px;">🔐</span>
+      <h2 style="margin-top: 10px; margin-bottom: 4px;">Admin Portal</h2>
+      <p style="font-size:14px; color: var(--text-muted);">Please enter your credentials to access the dashboard</p>
+    </div>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required />
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding: 12px; font-size: 16px; margin-top: 8px;">Login to Dashboard</button>
+    </form>
+    
+    <div style="margin-top:24px; font-size:14px; text-align:center;">
+      <a href="{{ url_for('index') }}" style="color: var(--primary); font-weight: 500; text-decoration: none;">← Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

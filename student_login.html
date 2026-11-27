@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Student Login{% endblock %}
+
+{% block page_style %}
+<style>
+  /* Student / Library Background */
+  body {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.85)), url('https://cdn.britannica.com/03/130603-050-37F7F535/Alliman-Administration-Center-Hesston-College-Mennonite-college.jpg');
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card glass-card" style="width: 100%; max-width: 420px; padding: 40px;">
+    <div style="text-align:center; margin-bottom: 24px;">
+      <span style="font-size: 40px;">🎓</span>
+      <h2 style="margin-top: 10px; margin-bottom: 4px;">Student Login</h2>
+      <p style="font-size:14px; color: var(--text-muted);">Access your daily class and lab schedules.</p>
+    </div>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="student@university.edu" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required />
+      </div>
+      <button class="btn btn-warning" style="width:100%; padding: 12px; font-size: 16px; margin-top: 8px; color: #fff;">Sign In</button>
+    </form>
+    
+    <div style="margin-top:24px; font-size:14px; text-align:center;">
+      <span style="color: var(--text-muted);">New student?</span> 
+      <a href="{{ url_for('student_register') }}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register here</a>
+    </div>
+    <div style="margin-top:12px; font-size:14px; text-align:center;">
+      <a href="{{ url_for('index') }}" style="color: var(--secondary); text-decoration: none;">← Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

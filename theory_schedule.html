@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Theory Schedule{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>🕐 Theory Schedule</h2>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<!-- Add Slot Form -->
+<div class="card">
+  <h2>Assign Theory Period</h2>
+  <form method="POST" action="{{ url_for('add_theory_slot') }}" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px;">
+    <div class="form-group">
+      <label>Department</label>
+      <select name="department_id" id="dept_select" onchange="filterSubjectsStaff()" required>
+        <option value="">-- Select --</option>
+        {% for d in departments %}
+          <option value="{{ d.id }}">{{ d.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Day</label>
+      <select name="day" required>
+        {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+          <option value="{{ day }}">{{ day }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Period</label>
+      <select name="period" required>
+        {% for p in range(1,9) %}
+          <option value="{{ p }}">Period {{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Theory Subject</label>
+      <select name="subject_id" required>
+        <option value="">-- Select --</option>
+        {% for s in subjects %}
+          <option value="{{ s.id }}" data-dept="{{ s.department_id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Staff</label>
+      <select name="staff_id" required>
+        <option value="">-- Select --</option>
+        {% for s in staff_list %}
+          <option value="{{ s.id }}" data-dept="{{ s.department_id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group" style="display:flex; align-items:flex-end;">
+      <button class="btn btn-warning" style="width:100%;">Add Slot</button>
+    </div>
+  </form>
+</div>
+
+<!-- View Timetable by Dept -->
+<div class="card">
+  <h2>View Theory Timetable</h2>
+  <form method="GET" style="display:flex; gap:12px; margin-bottom:18px;">
+    <select name="dept_id" style="padding:8px 12px; border:1px solid #ccc; border-radius:5px; font-size:14px;">
+      <option value="">-- Select Department --</option>
+      {% for d in departments %}
+        <option value="{{ d.id }}" {{ 'selected' if selected_dept == d.id|string }}>{{ d.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">View</button>
+  </form>
+
+  {% if timetable_data %}
+  <div style="overflow-x:auto;">
+    <table class="tt-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+            <th>{{ day }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for period in range(1,9) %}
+        <tr>
+          <td><strong>P{{ period }}</strong></td>
+          {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+            {% set slot = timetable_data.get(day, {}).get(period) %}
+            {% if slot %}
+              <td class="theory-cell">
+                <strong>{{ slot.subject }}</strong><br>
+                <small style="color:#555;">{{ slot.staff }}</small>
+                <br>
+                <form method="POST" action="{{ url_for('delete_theory_slot', id=slot.id) }}"
+                      onsubmit="return confirm('Remove this slot?')" style="margin-top:4px;">
+                  <button style="font-size:11px; background:none; border:none; color:#e74c3c; cursor:pointer;">✕ Remove</button>
+                </form>
+              </td>
+            {% else %}
+              <td class="free-cell">Free</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif selected_dept %}
+    <p style="color:#999;">No theory slots added for this department yet.</p>
+  {% endif %}
+</div>
+
+<script>
+function filterSubjectsStaff() {
+  const deptId = document.getElementById('dept_select').value;
+  // Filter subjects
+  document.querySelectorAll('select[name="subject_id"] option').forEach(opt => {
+    if (!opt.value) return;
+    opt.style.display = (!deptId || opt.dataset.dept === deptId) ? '' : 'none';
+  });
+  // Filter staff
+  document.querySelectorAll('select[name="staff_id"] option').forEach(opt => {
+    if (!opt.value) return;
+    opt.style.display = (!deptId || opt.dataset.dept === deptId) ? '' : 'none';
+  });
+}
+</script>
+{% endblock %}

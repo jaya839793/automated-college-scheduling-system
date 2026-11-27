@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Staff Availability{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>✅ Staff Availability Check</h2>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="card">
+  <h2>Check if a Staff is Free</h2>
+  <form method="GET" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;">
+    <div class="form-group" style="flex:1; min-width:160px;">
+      <label>Staff Member</label>
+      <select name="staff_id" required>
+        <option value="">-- Select Staff --</option>
+        {% for s in staff_list %}
+          <option value="{{ s.id }}" {{ 'selected' if selected_staff == s.id|string }}>{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:140px;">
+      <label>Day</label>
+      <select name="day">
+        <option value="">-- All Days --</option>
+        {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+          <option value="{{ day }}" {{ 'selected' if selected_day == day }}>{{ day }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="padding-bottom:16px;">
+      <button class="btn btn-primary">Check</button>
+    </div>
+  </form>
+</div>
+
+{% if availability is not none %}
+<div class="card">
+  <h2>Schedule for {{ selected_staff_name }}</h2>
+
+  {% if availability %}
+  <table>
+    <thead>
+      <tr><th>Day</th><th>Period / Time</th><th>Type</th><th>Subject</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for slot in availability %}
+      <tr>
+        <td>{{ slot.day }}</td>
+        <td>
+          {% if slot.type == 'Theory' %}
+            Period {{ slot.period }}
+          {% else %}
+            Period {{ slot.start_period }} – {{ slot.end_period }}
+          {% endif %}
+        </td>
+        <td>
+          <span style="padding:3px 8px; border-radius:4px; font-size:12px;
+            background: {{ '#eaf4fb' if slot.type=='Theory' else '#eafaf1' }};
+            color: {{ '#2980b9' if slot.type=='Theory' else '#27ae60' }};">
+            {{ slot.type }}
+          </span>
+        </td>
+        <td>{{ slot.subject }}</td>
+        <td><span style="color:#e74c3c; font-weight:bold;">Busy</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Free periods summary -->
+  <div style="margin-top:18px; background:#f8f9fa; padding:14px; border-radius:6px;">
+    <strong>Free Periods:</strong>
+    <span style="color:#27ae60; margin-left:8px;">{{ free_periods }}</span>
+  </div>
+
+  {% else %}
+    <p style="color:#27ae60; font-size:15px;">✅ This staff member is completely free{{ ' on ' + selected_day if selected_day else '' }}!</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>📊 Reports</h2>
+  <div class="no-print">
+    <button onclick="window.print()" class="btn btn-secondary">🖨 Print Report</button>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary" style="margin-left:8px;">← Back</a>
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="stats-grid">
+  <div class="stat-box" style="background:#2980b9;">
+    <div class="number">{{ stats.departments }}</div><div class="label">Departments</div>
+  </div>
+  <div class="stat-box" style="background:#27ae60;">
+    <div class="number">{{ stats.staff }}</div><div class="label">Staff</div>
+  </div>
+  <div class="stat-box" style="background:#8e44ad;">
+    <div class="number">{{ stats.students }}</div><div class="label">Students</div>
+  </div>
+  <div class="stat-box" style="background:#e67e22;">
+    <div class="number">{{ stats.theory_slots }}</div><div class="label">Theory Slots</div>
+  </div>
+  <div class="stat-box" style="background:#16a085;">
+    <div class="number">{{ stats.lab_slots }}</div><div class="label">Lab Sessions</div>
+  </div>
+  <div class="stat-box" style="background:#c0392b;">
+    <div class="number">{{ stats.notifications }}</div><div class="label">Emails Sent</div>
+  </div>
+</div>
+
+<!-- Staff Workload -->
+<div class="card">
+  <h2>Staff Workload (Total Periods Assigned)</h2>
+  {% if staff_workload %}
+  <table>
+    <thead>
+      <tr><th>Staff Name</th><th>Department</th><th>Theory Periods</th><th>Lab Sessions</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      {% for s in staff_workload %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.dept_name }}</td>
+        <td>{{ s.theory_count }}</td>
+        <td>{{ s.lab_count }}</td>
+        <td><strong>{{ s.theory_count + s.lab_count }}</strong></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="color:#999;">No data yet.</p>
+  {% endif %}
+</div>
+
+<!-- Department Summary -->
+<div class="card">
+  <h2>Department-wise Summary</h2>
+  {% if dept_summary %}
+  <table>
+    <thead>
+      <tr><th>Department</th><th>Subjects</th><th>Staff</th><th>Students</th><th>Theory Slots</th><th>Lab Slots</th></tr>
+    </thead>
+    <tbody>
+      {% for d in dept_summary %}
+      <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.subject_count }}</td>
+        <td>{{ d.staff_count }}</td>
+        <td>{{ d.student_count }}</td>
+        <td>{{ d.theory_count }}</td>
+        <td>{{ d.lab_count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

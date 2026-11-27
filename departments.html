@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2>🏫 Department Management</h2>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 2fr; gap:24px;">
+
+  <!-- Add Form -->
+  <div class="card">
+    <h2>Add Department</h2>
+    <form method="POST" action="{{ url_for('add_department') }}">
+      <div class="form-group">
+        <label>Department Name</label>
+        <input type="text" name="name" placeholder="e.g. Computer Science" required />
+      </div>
+      <button class="btn btn-primary" style="width:100%;">Add Department</button>
+    </form>
+  </div>
+
+  <!-- List -->
+  <div class="card">
+    <h2>All Departments</h2>
+    {% if departments %}
+    <table>
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for d in departments %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ d.name }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('delete_department', id=d.id) }}"
+                  onsubmit="return confirm('Delete this department?')">
+              <button class="btn btn-danger" style="padding:5px 12px; font-size:12px;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p style="color:#999;">No departments added yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
